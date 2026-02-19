@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>job application | job portal</title></head>
+        <body>
+            <h1>JavaScript Events(Job portal)</h1>
+            <section>
+                <h2>1. Button click Event</h2>
+                <p>click the Button to apply for job.</p>
+                <button onclick="applyJob()">Apply Now</button>
+                <div id="applyResult" class="output"></div>
+            </section>
+            <section>
+                <h2>2. Event Listener (Recommended Way)</h2>
+                <p>Select your experience level:</p>
+                <select id="experience">
+                    <option value="">--Select--</option>
+                    <option value="Fresher"></option>
+                    <option value="1-3 Years">1-3 Years</option>
+                    <option value="3+ Years">3+ Years</option>
+                </select>
+                <div id="expResult" class="output"></div>
+            </section>
+            <section>
+                <h2>3. Form Submit prevention</h2>
+                <p>Job Application Form</p>
+                <form id="jobForm">
+                    <input type="text" id="name" placeholder="Your Name" required/><br/>
+                    <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address" required/><br/>
+                    <button type="submit">Submit Application</button>
+                </form>
+                <div id="formResult" class="output"></div>
+            </section>
+            <script>
+                function applyJob(){
+                    document.getElementById("applyResult").innerText="Application submitted successfully!";
+                }
+                document
+                .getElementById("experience")
+                .addEventListener("change",function(){document.getElementById("expResult").innerText="Experience Selected:" + this.value;});
+                doc
+    
+                
+            </script>

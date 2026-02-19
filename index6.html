@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>job application | job portal</title>
+        <style>
+            body{
+                font-family:Arial,sans-serif;
+                background: #c2aaaa;
+            }
+            .container{
+                width:400px;
+                margin:50px auto;
+                background:rgb(24, 120, 27);
+                padding:25px;
+                border-radius: 8px;
+            }
+            h2{
+                text-align: center;
+
+            }
+            input,
+            select,
+            button{
+                width: 100%;
+                padding: 10px;
+                margin-top: 10px;
+            }
+            .error{
+                color:red;
+                font-size: 14px;
+            }
+            .success{
+                color:blue;
+                margin-top: 15px;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Job Application</h2>
+            <input type="text" id="name" placeholder="Full Name"/>
+            <div id="nameError" class="error"></div>
+        <input type="email" id="email" placeholder="Email Address"/>
+        <div id="emailError" class="error"></div>
+        <select id="experience">
+            <option value="">select experience</option>
+            <option value="fresher">Fresher</option>
+            <option value="1-3">1-3 years</option>
+            <option value="3+">3+ years</option>
+        </select>
+        <div id="expError" class="error"></div>
+        <button onclick="validateForm()">Apply job</button>
+        <div id="successMsg" class="success"></div>
+    </div>
+    <script>
+        function validateForm(){
+            let errorFields=document.getElementsByClassName("error");
+            for(let i=0;i<errorFields.length;i++){
+                errorFields[i].innerText="";
+            }
+            document.getElementById("successMsg").innerText="";
+            let name=document.getElementById("name").value;
+            let email=document.getElementById("email").value;
+            let experience=document.getElementById("experience").value;
+            let isValid=true;
+            if(name===""){
+                document.getElementById("nameError").innerText="Name is required";
+                isValid=false;
+            }
+            else if (name.lenght<3){
+                document.getElementById("nameError").innerText="Name must be at least 3 characters";
+                isValid=false;
+            }
+            if(email===""){
+                document.getElementById("emailError").innerText="Email is required";
+                isvalid=false;
+            }
+            switch(experience){
+                case "":
+                document.getElementById("expError").innerText="please select experience";
+                isValid=false;
+                break;
+                case "fresher":
+                    console.log("Fresher selected");
+                    break;
+                case "1-3":
+                    console.log("1-3 years experience");
+                    break;
+                case "3+": 
+                    console.log("3+ years experience");
+                    break;
+                }
+                if(isValid===true){
+                    document.getElementById("successMsg").innerText="Application submitted successfully!";
+                }
+                
+                }
+        
+    </script>
+    </body>
+    </html>
